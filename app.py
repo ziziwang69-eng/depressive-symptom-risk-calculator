@@ -23,7 +23,7 @@ STYLE_PATH = APP_DIR / "assets" / "style.css"
 
 
 st.set_page_config(
-    page_title="Two-year risk of incident depressive symptoms",
+    page_title="Two-year risk of CES-D screening positivity",
     page_icon=None,
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -59,7 +59,7 @@ def result_html(probability: float) -> str:
     bounded_probability = min(1.0, max(0.0, float(probability)))
     rotation = bounded_probability * 180.0
     value = f"{bounded_probability * 100.0:.1f}%"
-    aria_value = f"Estimated two-year probability {bounded_probability * 100.0:.1f} percent"
+    aria_value = f"Predicted probability of CES-D screening positivity at 2 years: {bounded_probability * 100.0:.1f} percent"
 
     # Keep the markup flush-left and continuous so Markdown never interprets
     # an indented closing tag as a code block in the deployed app.
@@ -73,9 +73,9 @@ def result_html(probability: float) -> str:
         '</div>'
         '<span class="gauge-zero">0</span><span class="gauge-one">1</span>'
         '</div>'
-        '<div class="result-eyebrow">Estimated 2-year probability</div>'
+        '<div class="result-eyebrow">Predicted probability at 2 years</div>'
         f'<div class="result-value">{value}</div>'
-        '<div class="result-label">Incident depressive symptoms</div>'
+        '<div class="result-label">CES-D screening positivity</div>'
         '</div>'
     )
 
@@ -88,9 +88,9 @@ example_mode = str(st.query_params.get("example", "0")) == "1"
 example = bundle["illustrative_profile"]
 defaults = example["model_values"]
 
-st.markdown('<h1 class="app-title">Two-year risk of incident depressive symptoms</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="app-title">Two-year risk of CES-D screening positivity</h1>', unsafe_allow_html=True)
 st.markdown(
-    '<div class="app-subtitle">Estimate the 2-year probability of incident depressive symptoms among adults aged 55 years or older.</div>',
+    '<div class="app-subtitle">Estimate the probability of a positive CES-D screen at two-year follow-up for adults aged 55 years or older who screened negative at baseline.</div>',
     unsafe_allow_html=True,
 )
 

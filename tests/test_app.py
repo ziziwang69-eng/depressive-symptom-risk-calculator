@@ -36,8 +36,10 @@ class StreamlitAppTests(unittest.TestCase):
         app.button[0].click().run(timeout=20)
         self.assertEqual(len(app.exception), 0)
         first = rendered_markdown(app)
-        self.assertIn("Estimated 2-year probability", first)
-        self.assertIn("Incident depressive symptoms", first)
+        self.assertIn('<div class="result-eyebrow">Predicted probability at 2 years</div>', first)
+        self.assertIn('<div class="result-value">23.1%</div>', first)
+        self.assertIn('<div class="result-label">CES-D screening positivity</div>', first)
+        self.assertNotIn("incident depressive symptoms", first.lower())
         first_rotation = needle_rotation(first)
 
         mobility = next(widget for widget in app.selectbox if widget.key == "mobility")
