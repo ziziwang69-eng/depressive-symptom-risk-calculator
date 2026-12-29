@@ -43,14 +43,6 @@ footer {
   margin: 0.62rem 0 1.45rem 0;
 }
 
-div[data-testid="stVerticalBlockBorderWrapper"] {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: none;
-  background: var(--pale);
-  padding: 0.3rem 0.45rem 0.35rem 0.45rem;
-}
-
 div[data-testid="stSelectbox"] {
   margin-bottom: -0.15rem;
 }
@@ -90,130 +82,134 @@ div[data-testid="stButton"] button:focus {
   background: #2f5e88;
 }
 
-.result-card {
-  position: sticky;
-  top: 1rem;
-  min-height: 42rem;
+/* Match the two panels in the illustrated example without changing the input widgets. */
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] [data-testid="stButton"]) {
+  background: var(--pale);
+  border-radius: 12px;
+  padding: 1.4rem 2rem;
+}
+
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .result-card) {
+  display: grid;
+  grid-template-columns: minmax(0, 2.34fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: stretch;
+}
+
+[data-testid="stHorizontalBlock"]:has(.result-card) > [data-testid="stColumn"] {
+  width: 100%;
+  min-width: 0;
+}
+
+[data-testid="stColumn"]:has(.result-card) {
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #ffffff;
-  padding: 2.2rem 1.65rem 1.7rem 1.65rem;
+  background: #fff;
+}
+
+.result-card {
+  padding: 7.6rem clamp(0.9rem, 1.7vw, 1.65rem) 3rem;
   text-align: center;
 }
 
 .gauge-wrap {
   position: relative;
-  width: 100%;
-  max-width: 310px;
-  height: 180px;
-  margin: 2.1rem auto 2.2rem auto;
+  width: min(100%, 260px);
+  aspect-ratio: 26 / 17;
+  margin: 0 auto 6.7rem;
 }
 
 .gauge-dial {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 260px;
-  height: 130px;
-  overflow: hidden;
-  transform: translateX(-50%);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
 }
 
+/* Clip the coloured arc alone, keeping the pivot and needle fully visible. */
 .gauge-arc {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 260px;
-  height: 260px;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  clip-path: inset(0 0 50% 0);
   border-radius: 50%;
   background: conic-gradient(from 270deg, #78a9c2 0deg, #b19aa3 90deg, #e95b57 180deg, transparent 180deg 360deg);
 }
 
 .gauge-cutout {
   position: absolute;
-  top: 32px;
-  left: 32px;
-  width: 196px;
-  height: 196px;
+  inset: 12.3%;
   border-radius: 50%;
-  background: #ffffff;
+  background: #fff;
 }
 
 .gauge-needle {
   position: absolute;
-  top: 121px;
-  left: 37px;
-  width: 93px;
-  height: 18px;
+  top: 93%;
+  left: 12%;
+  width: 38%;
+  height: 14%;
   transform-origin: 100% 50%;
   clip-path: polygon(0 50%, 100% 0, 100% 100%);
   background: #2f3b48;
-  z-index: 3;
 }
 
 .gauge-hub {
   position: absolute;
-  top: 119px;
-  left: 119px;
-  width: 22px;
-  height: 22px;
-  border: 2px solid #ffffff;
+  top: 100%;
+  left: 50%;
+  width: 11%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
   border-radius: 50%;
   background: #2f3b48;
-  z-index: 4;
 }
 
 .gauge-zero,
 .gauge-one {
   position: absolute;
-  bottom: 4px;
-  font-size: 0.9rem;
+  bottom: 0;
+  font-size: 1rem;
   font-weight: 500;
 }
 
 .gauge-zero {
-  left: 15px;
+  left: 0;
+  transform: translateX(-50%);
   color: #527a90;
 }
 
 .gauge-one {
-  right: 15px;
+  right: 0;
+  transform: translateX(50%);
   color: #c64f4e;
 }
 
 .result-eyebrow {
+  text-wrap: balance;
   color: var(--ink);
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.16vw, 1.24rem);
   font-weight: 700;
   line-height: 1.35;
 }
 
 .result-value {
   color: var(--navy);
-  font-size: 3.65rem;
+  font-size: clamp(2.7rem, 3.7vw, 3.75rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
   line-height: 1;
-  margin: 1rem 0 0.65rem 0;
+  margin: 1.4rem 0 0.85rem;
 }
 
 .result-label {
   color: #4d5966;
-  font-size: 0.94rem;
+  font-size: 1.1rem;
   line-height: 1.4;
-}
-
-.result-helper {
-  max-width: 300px;
-  margin: 1rem auto 0 auto;
-  color: #718090;
-  font-size: 0.82rem;
-  line-height: 1.5;
 }
 
 @media (max-width: 900px) {
   .block-container {
-    padding: 1.25rem 0.9rem 1rem 0.9rem;
+    padding: 1.25rem 0.9rem 1rem;
   }
 
   .app-title {
@@ -224,9 +220,26 @@ div[data-testid="stButton"] button:focus {
     font-size: 0.92rem;
   }
 
+  [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] [data-testid="stButton"]) {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 699px) {
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .result-card) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
   .result-card {
-    position: static;
-    min-height: 30rem;
-    margin-top: 0.4rem;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .gauge-wrap {
+    margin-bottom: 2.5rem;
+  }
+
+  .result-value {
+    font-size: 3.4rem;
   }
 }
